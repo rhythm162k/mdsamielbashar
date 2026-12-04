@@ -21,6 +21,7 @@ export const TICKER = [
   "Node.js",
   "Express",
   "PostgreSQL",
+  "MongoDB",
   "REST APIs",
   "Authentication",
   "Multi-tenancy",
@@ -89,8 +90,8 @@ export const PROJECTS = [
       { to: 5, label: "Core CRM modules" },
     ],
     points: [
-      "Built a full-stack TypeScript CRM in an npm-workspaces monorepo using React, Express, PostgreSQL and Drizzle ORM.",
-      "Implemented multi-tenant isolation with PostgreSQL Row-Level Security and role-based permissions for owners, admins and members.",
+      "Built a full-stack TypeScript CRM in an npm-workspaces monorepo using React, Express and MongoDB.",
+      "Implemented multi-tenant isolation with workspace membership checks and scoped queries, plus role-based permissions for owners, admins and members.",
       "Added JWT and Google OAuth 2.0 authentication, shared Zod validation, audit logging and safeguards for CSV imports and exports.",
       "Reached 94.8% statement coverage and 90% branch coverage.",
     ],
@@ -99,8 +100,7 @@ export const PROJECTS = [
       "TypeScript",
       "Node.js",
       "Express",
-      "PostgreSQL",
-      "Drizzle ORM",
+      "MongoDB",
       "Zod",
       "Vitest",
     ],
@@ -155,7 +155,10 @@ export const EDUCATION = {
 };
 
 export const SKILLS = [
-  ["Languages", ["TypeScript", "JavaScript (ES6+)", "SQL", "C", "HTML5", "CSS3"]],
+  [
+    "Languages",
+    ["TypeScript", "JavaScript (ES6+)", "SQL", "C", "HTML5", "CSS3"],
+  ],
   ["Frontend", ["React", "Vite", "Responsive design"]],
   [
     "Backend & APIs",
@@ -175,6 +178,7 @@ export const SKILLS = [
   [
     "Databases",
     [
+      "MongoDB",
       "PostgreSQL",
       "Drizzle ORM",
       "Relational schema design",
@@ -184,7 +188,13 @@ export const SKILLS = [
   ],
   [
     "Testing & Validation",
-    ["Vitest", "Supertest", "React Testing Library", "Integration testing", "Zod"],
+    [
+      "Vitest",
+      "Supertest",
+      "React Testing Library",
+      "Integration testing",
+      "Zod",
+    ],
   ],
   [
     "Tools & Deployment",
