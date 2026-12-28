@@ -6,22 +6,40 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--nav-h) + var(--safe-top));
+  scroll-padding-top: calc(var(--nav-h) + var(--safe-top) + 12px);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+}
+
+/* subtle editorial scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(6, 36, 63, 0.25);
+  border-radius: 20px;
+}
+:root[data-theme="dark"] ::-webkit-scrollbar-thumb {
+  background: rgba(199, 234, 70, 0.28);
 }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-size: 17px;
-  line-height: 1.5;
+  font-size: 16px;
+  line-height: 1.55;
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
   overflow-x: hidden;
+  transition:
+    background-color 0.4s var(--ease),
+    color 0.4s var(--ease);
 }
 
 img {
@@ -52,12 +70,12 @@ ul {
 }
 
 ::selection {
-  background: var(--accent-fill);
-  color: var(--on-accent);
+  background: var(--lime);
+  color: var(--navy);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--lime);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -65,57 +83,84 @@ ul {
 /* ---------- layout ---------- */
 .wrap {
   margin: 0 auto;
-  padding-right: max(clamp(20px, 5vw, 40px), var(--safe-right));
-  padding-left: max(clamp(20px, 5vw, 40px), var(--safe-left));
-  max-width: 1080px;
+  padding-right: max(clamp(20px, 4.5vw, 48px), var(--safe-right));
+  padding-left: max(clamp(20px, 4.5vw, 48px), var(--safe-left));
+  max-width: 1240px;
 }
-@media (min-width: 1440px) {
+@media (min-width: 1536px) {
   .wrap {
-    max-width: 1200px;
+    max-width: 1380px;
   }
 }
 
 .section {
-  padding: clamp(80px, 14vw, 168px) 0;
+  position: relative;
+  padding: clamp(72px, 11vw, 140px) 0;
+  transition: background-color 0.4s var(--ease);
 }
 .alt {
   background: var(--bg-alt);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
 }
 
-/* ---------- type ---------- */
-/* Display = the big serif italic headings. Eyebrow = the small mono label above them. */
-.display {
-  font-weight: 500;
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
-}
+/* ---------- typography ---------- */
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   color: var(--muted);
-  font-weight: 500;
-  font-size: 12.5px;
+  font-weight: 600;
+  font-size: 11px;
   font-family: var(--font-mono);
-  letter-spacing: 0.08em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
-.h2 {
-  font-weight: 500;
-  font-size: clamp(42px, 7vw, 92px);
-  line-height: 1;
-  font-family: var(--font-display);
-  letter-spacing: -0.02em;
+.eyebrow::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--lime);
+  flex: none;
 }
+.eyebrow--plain::before {
+  display: none;
+}
+
+.h2 {
+  font-weight: 800;
+  font-size: clamp(38px, 6.2vw, 84px);
+  line-height: 0.94;
+  font-family: var(--font-display);
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+/* Signature Castoro editorial italic pairing from bzmgraphics.com */
+.serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: -0.01em;
+}
+
 .muted {
   color: var(--muted);
 }
 
-/* cyan-to-navy gradient text (padding stops the italic edge being clipped) */
-.text-gradient {
-  background: linear-gradient(90deg, var(--grad-a), var(--grad-b));
-  -webkit-background-clip: text;
-  background-clip: text;
-  padding-right: 0.08em;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+.text-lime {
+  color: var(--accent);
+}
+
+.highlight-lime {
+  background: var(--lime);
+  color: var(--navy);
+  padding: 0.02em 0.22em;
+  border-radius: 0.14em;
+  display: inline-block;
+  line-height: 0.96;
 }
 
 .sr-only {
@@ -130,23 +175,27 @@ ul {
   white-space: nowrap;
 }
 
-/* ---------- scroll reveal ---------- */
+/* ---------- bZm reveal motion ---------- */
 .reveal {
-  transform: translateY(30px);
+  transform: translate3d(0, 28px, 0);
   opacity: 0;
   transition:
-    opacity 1s var(--ease),
-    transform 1s var(--ease);
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
   transition-delay: var(--d, 0ms);
 }
 .reveal.in {
-  transform: none;
+  transform: translate3d(0, 0, 0);
   opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  body,
+  .section {
+    transition: none;
   }
   .reveal {
     transform: none;

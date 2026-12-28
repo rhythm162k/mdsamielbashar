@@ -1,8 +1,7 @@
 import { TICKER } from "../../data/content";
 import "./Ticker.css";
 
-// A slow, endless scrolling band. The list is repeated 4 times and the track slides by exactly
-// one copy (25%), which makes the loop seamless. It is decoration only, so screen readers skip it.
+// Endless horizontal ticker docked at the bottom of the hero (mirrors bzmgraphics.com).
 export default function Ticker() {
   return (
     <div className="ticker" aria-hidden="true">
@@ -11,8 +10,8 @@ export default function Ticker() {
           <ul className="ticker-set" key={copy}>
             {TICKER.map((item) => (
               <li key={item}>
-                {item}
-                <span>✦</span>
+                <span>{item}</span>
+                <i className="ticker-dot" />
               </li>
             ))}
           </ul>

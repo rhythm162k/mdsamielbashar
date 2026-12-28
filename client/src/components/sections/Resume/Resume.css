@@ -1,31 +1,67 @@
-.resume {
-  padding: clamp(56px, 9vw, 104px) 0;
+.resume-section {
+  background: var(--bg);
+  padding: clamp(56px, 8vw, 108px) 0;
 }
 
-.resume-in {
+.resume-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: 28px 48px;
+  justify-content: space-between;
+  gap: 32px 48px;
+  padding: clamp(32px, 5vw, 64px);
+  border-radius: 28px;
+  border: 1px solid var(--inv-line);
+  background: var(--inv-bg);
+  color: var(--inv-text);
+  box-shadow: var(--shadow-soft);
 }
+
+.resume-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+}
+
+.resume-eyebrow {
+  color: rgba(244, 244, 241, 0.72);
+}
+
+.resume-title {
+  margin-top: 14px;
+  color: #f4f4f1;
+}
+.resume-title .serif-italic {
+  color: var(--lime);
+}
+
 .resume-sub {
-  margin-top: 10px;
-  color: var(--muted);
-  font-size: clamp(17px, 2vw, 21px);
+  margin-top: 14px;
+  color: rgba(244, 244, 241, 0.72);
+  font-size: clamp(15.5px, 1.4vw, 18px);
+  line-height: 1.5;
 }
+
 .resume-actions {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 600px) {
+  .resume-card {
+    border-radius: 20px;
+    padding: 28px 22px;
+  }
   .resume-actions {
-    flex-direction: column;
     width: 100%;
+    flex-direction: column;
   }
   .resume-actions .btn {
-    text-align: center;
+    width: 100%;
   }
 }

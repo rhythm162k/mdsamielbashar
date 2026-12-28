@@ -1,33 +1,62 @@
 .ticker {
+  position: relative;
+  z-index: 3;
   overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
   background: var(--inv-bg);
-  color: #fff;
-  padding: 14px 0;
+  color: var(--inv-text);
+  padding: 13px 0;
 }
+
 .ticker-track {
   display: flex;
   width: max-content;
-  animation: ticker-move 40s linear infinite;
+  animation: ticker-move 38s linear infinite;
 }
-.ticker-set { display: flex; flex: none; }
+
+.ticker-set {
+  display: flex;
+  flex: none;
+}
+
 .ticker-set li {
   display: flex;
   align-items: center;
-  gap: 36px;
-  padding-left: 36px;
+  gap: 28px;
+  padding-left: 28px;
   white-space: nowrap;
   font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.14em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
+  color: rgba(244, 244, 241, 0.88);
 }
-.ticker-set li span { color: var(--inv-accent); }
 
-@keyframes ticker-move { to { transform: translateX(-25%); } }
+.ticker-dot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--lime);
+  flex: none;
+}
+
+@keyframes ticker-move {
+  to {
+    transform: translateX(-25%);
+  }
+}
 
 @media (hover: hover) {
-  .ticker:hover .ticker-track { animation-play-state: paused; }
+  .ticker:hover .ticker-track {
+    animation-play-state: paused;
+  }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .ticker-track { animation: none; }
+  .ticker-track {
+    animation: none;
+  }
 }

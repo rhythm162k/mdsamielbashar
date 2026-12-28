@@ -1,79 +1,168 @@
 .hero {
   display: flex;
   position: relative;
-  align-items: center;
-  isolation: isolate; /* keeps the blobs behind the text but above the page background */
-  padding-top: calc(96px + var(--safe-top));
-  padding-bottom: 72px;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--bg);
+  isolation: isolate;
+  padding-top: calc(var(--nav-h) + var(--safe-top) + 24px);
   min-height: 100vh;
   min-height: 100svh;
   overflow: hidden;
 }
-.hero-inner {
-  will-change: transform, opacity;
+
+/* Subtle architectural grid inspired by editorial agency layouts */
+.hero-grid {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 84px 84px;
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 70% at 50% 42%,
+    #000 35%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 80% 70% at 50% 42%,
+    #000 35%,
+    transparent 100%
+  );
+  pointer-events: none;
 }
 
-.hero-eyebrow {
+.hero-wrap {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  padding-top: clamp(20px, 3.6vw, 40px);
+  padding-bottom: clamp(28px, 4.2vw, 52px);
+  width: 100%;
+}
+
+.hero-inner {
+  will-change: transform, opacity;
+  width: 100%;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
   opacity: 0;
-  animation: hero-fade 1.2s var(--ease) 0.1s forwards;
-  color: var(--text-2);
+  animation: hero-fade 0.9s var(--ease) 0.1s forwards;
+}
+
+.hero-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  padding: 8px 16px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero-loc {
+  color: var(--muted);
+  font-weight: 500;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
 }
 
 .hero-title {
-  margin-top: 18px;
-
-  font-weight: 500;
-  font-size: clamp(50px, 12vw, 132px);
-  line-height: 1;
+  margin-top: clamp(20px, 3.2vw, 36px);
+  color: var(--text);
+  font-weight: 800;
+  font-size: clamp(42px, 8vw, 118px);
+  line-height: 0.94;
   font-family: var(--font-display);
-  letter-spacing: -0.07em;
+  letter-spacing: -0.048em;
+  text-transform: uppercase;
 }
+
 .line {
   display: block;
-  margin-bottom: -0.14em;
-  padding-bottom: 0.14em;
+  margin-bottom: -0.06em;
+  padding-bottom: 0.1em;
   overflow: hidden;
 }
+
 .line-in {
   display: block;
   transform: translateY(112%);
-  animation: hero-rise 1.2s var(--ease) forwards;
-  animation-delay: calc(0.18s + var(--i) * 0.13s);
+  animation: hero-rise 1.05s var(--ease) forwards;
+  animation-delay: calc(0.16s + var(--i) * 0.12s);
+}
+
+.hero-accent .serif-italic {
+  display: inline-block;
+  padding-right: 0.08em;
+  color: #abd515;
+  font-size: 1.08em;
+  line-height: 0.98;
+}
+:root[data-theme="dark"] .hero-accent .serif-italic {
+  background: none;
+  color: var(--lime);
+}
+
+.hero-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px 40px;
+  opacity: 0;
+  animation: hero-fade 1s var(--ease) 0.55s forwards;
+  margin-top: clamp(28px, 4vw, 48px);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(18px, 2.5vw, 28px);
+}
+
+.hero-copy {
+  max-width: 540px;
+}
+
+.hero-name {
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 11px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
 }
 
 .hero-sub {
-  opacity: 0;
-  animation: hero-fade 1.2s var(--ease) 0.7s forwards;
-  margin-top: 28px;
-  max-width: 520px;
+  margin-top: 10px;
   color: var(--text-2);
-  font-size: clamp(18px, 2vw, 22px);
-  line-height: 1.4;
+  font-size: clamp(16px, 1.5vw, 19px);
+  line-height: 1.5;
 }
+
 .hero-cta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 28px;
-  opacity: 0;
-  animation: hero-fade 1.2s var(--ease) 0.85s forwards;
-  margin-top: 36px;
+  gap: 12px;
 }
 
-/* the "open to internships" badge (also used in the contact section) */
-.status {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--text-2);
-  font-size: 13px;
-  font-family: var(--font-mono);
-  letter-spacing: 0.02em;
-}
-.hero-status {
-  opacity: 0;
-  animation: hero-fade 1.2s var(--ease) 1s forwards;
-  margin-top: 44px;
+.hero-ticker {
+  position: relative;
+  z-index: 3;
+  width: 100%;
 }
 
 @keyframes hero-rise {
@@ -87,38 +176,36 @@
   }
 }
 
-/* hold the entrance animation while the preloader is on screen */
-html.is-loading .hero-eyebrow,
+html.is-loading .hero-meta,
 html.is-loading .line-in,
-html.is-loading .hero-sub,
-html.is-loading .hero-cta,
-html.is-loading .hero-status {
+html.is-loading .hero-bottom {
   animation-play-state: paused;
 }
 
-@media (max-width: 560px) {
+@media (max-width: 640px) {
   .hero {
-    padding-bottom: 56px;
+    padding-top: calc(var(--nav-h) + var(--safe-top) + 12px);
+  }
+  .hero-grid {
+    background-size: 56px 56px;
   }
   .hero-title {
-    font-size: clamp(40px, 11.8vw, 68px);
+    font-size: clamp(38px, 11.4vw, 62px);
+    line-height: 0.96;
   }
-  .hero-sub {
-    margin-top: 22px;
+  .hero-loc {
+    display: none;
   }
   .hero-cta {
-    row-gap: 12px;
-    margin-top: 28px;
+    width: 100%;
   }
-  .hero-status {
-    margin-top: 36px;
+  .hero-cta .btn {
+    flex: 1 1 auto;
   }
 }
 
-/* phones held sideways: don't force a tall hero */
-@media (max-height: 480px) and (orientation: landscape) {
+@media (max-height: 520px) and (orientation: landscape) {
   .hero {
-    padding-top: calc(88px + var(--safe-top));
     min-height: auto;
   }
 }
@@ -128,10 +215,8 @@ html.is-loading .hero-status {
     transform: none;
     animation: none;
   }
-  .hero-eyebrow,
-  .hero-sub,
-  .hero-cta,
-  .hero-status {
+  .hero-meta,
+  .hero-bottom {
     opacity: 1;
     animation: none;
   }

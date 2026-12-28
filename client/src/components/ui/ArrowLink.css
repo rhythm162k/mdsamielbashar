@@ -1,14 +1,64 @@
 .arrow-link {
-  color: var(--accent);
-  font-size: 17px;
   display: inline-flex;
-  gap: 6px;
-  align-items: baseline;
-  padding: 10px 0; /* comfortable tap target */
+  align-items: center;
+  gap: 8px;
+  padding: 10px 0;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transition: color 0.25s ease;
 }
-.arrow-link span { display: inline-block; transition: transform 0.35s var(--ease); }
 
-@media (hover: hover) {
-  .arrow-link:hover { text-decoration: underline; text-underline-offset: 4px; }
-  .arrow-link:hover span { transform: translateX(4px); }
+.arrow-link-label {
+  position: relative;
+}
+.arrow-link-label::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3px;
+  height: 1.5px;
+  background: var(--lime);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+
+.arrow-link-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-size: 12px;
+  line-height: 1;
+  transition:
+    transform 0.35s var(--ease),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .arrow-link:hover .arrow-link-label::after {
+    transform: scaleX(1);
+  }
+  .arrow-link:hover .arrow-link-icon {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: var(--navy);
+    transform: translate(2px, -1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrow-link-label::after,
+  .arrow-link-icon {
+    transition: none;
+  }
 }

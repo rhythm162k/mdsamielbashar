@@ -1,0 +1,65 @@
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    transform 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+}
+
+.theme-toggle--labeled {
+  padding: 0 16px 0 12px;
+  height: 44px;
+}
+
+.theme-toggle-icon {
+  display: grid;
+  place-items: center;
+  transition: transform 260ms var(--ease-out);
+}
+
+.theme-toggle-text {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
+  transition-duration: 100ms;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .theme-toggle:hover {
+    background: var(--lime);
+    border-color: var(--lime);
+    color: var(--navy);
+    box-shadow: var(--shadow-lime);
+    transform: translateY(-1px);
+  }
+  .theme-toggle:hover .theme-toggle-icon {
+    transform: rotate(16deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle,
+  .theme-toggle-icon {
+    transition: none;
+  }
+}

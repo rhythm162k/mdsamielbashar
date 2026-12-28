@@ -1,75 +1,148 @@
-import { useId, useState } from "react";
-import Reveal from "../../ui/Reveal";
-import Media from "../../ui/Media";
+import { useId } from "react";
 import CountUp from "../../ui/CountUp";
-import ArrowLink from "../../ui/ArrowLink";
 
-export default function Project({ project: p }) {
-  const detailsId = useId();
-  const [expanded, setExpanded] = useState(false);
-  const toggleLabel = expanded ? "See less" : "See more";
+export default function Project({
+  project: p,
+  index = 0,
+  active,
+  nextName,
+  onActivate,
+  onNext,
+}) {
+  const panelId = useId();
+  const num = String(index + 1).padStart(2, "0");
 
   return (
-    <article className="project">
-      <Reveal className="p-top">
-        <span className="eyebrow">
-          {p.date}
-          {p.status && ` · ${p.status}`}
-        </span>
-        <h3 className="p-title">{p.name}</h3>
-        <p className="p-tag">{p.tagline}</p>
-        <div className="p-links">
-          <ArrowLink href={p.live}>{p.liveLabel ?? "Live demo"}</ArrowLink>
-          {p.repo && <ArrowLink href={p.repo}>GitHub</ArrowLink>}
-        </div>
-      </Reveal>
-
-      {/* tilt = leans toward the mouse, reveal = wipes in when scrolled to */}
-      <Media src={p.image} label={`${p.name} screenshot`} fit="natural" tilt reveal />
-
-      <div className="stats">
-        {p.stats.map((s, i) => (
-          <Reveal className="stat" key={s.label} delay={i * 100}>
-            <div className="stat-n">
-              <CountUp
-                to={s.to}
-                prefix={s.prefix}
-                suffix={s.suffix}
-                decimals={s.decimals}
-              />
-            </div>
-            <div className="stat-l">{s.label}</div>
-          </Reveal>
-        ))}
+    <article
+      className={`project-panel ${active ? "is-active" : ""}`}
+      onMouseEnter={() => {
+        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+          onActivate();
+        }
+      }}
+      onClick={() => {
+        if (!active) onActivate();
+      }}
+    >
+      {/* Background image faintly revealed on resting panels; full scrim keeps text crisp */}
+      <div className="panel-bg" aria-hidden="true">
+        <img src={p.image} alt="" loading="lazy" decoding="async" />
+        <div className="panel-scrim" />
       </div>
 
-      <button
-        className="p-details-toggle"
-        type="button"
-        aria-expanded={expanded}
-        aria-controls={detailsId}
-        aria-label={`${toggleLabel} about ${p.name}`}
-        onClick={() => setExpanded((current) => !current)}
-      >
-        {toggleLabel}
-      </button>
+      <div className="panel-top">
+        <button
+          type="button"
+          className="panel-trigger"
+          aria-expanded={active}
+          aria-controls={panelId}
+          aria-label={`${p.name} — ${active ? "expanded" : "expand project"}`}
+          onClick={(e) => {
+            e.stopPropagation();
+            onActivate();
+          }}
+        >
+          <span className="panel-num">{num}</span>
+        </button>
 
-      <div className="p-details" id={detailsId}>
-        <ul className="points">
-          {p.points.map((text, i) => (
-            <Reveal as="li" key={i} delay={i * 50}>
-              {text}
-            </Reveal>
-          ))}
-        </ul>
+        <button
+          type="button"
+          className="panel-arrow"
+          aria-label={`Next project: ${nextName}`}
+          title={`Next: ${nextName}`}
+          tabIndex={active ? 0 : -1}
+          aria-hidden={!active}
+          onClick={(e) => {
+            e.stopPropagation();
+            onNext();
+          }}
+        >
+          →
+        </button>
+      </div>
 
-        <Reveal className="tags">
-          {p.tags.map((t) => (
-            <span className="tag" key={t}>
-              {t}
-            </span>
-          ))}
-        </Reveal>
+      <div className="panel-body">
+        <p className="panel-meta">
+          <span>{p.date}</span>
+          {p.status && <span className="panel-status"> · {p.status}</span>}
+        </p>
+
+        <h3 className="panel-title">{p.name}</h3>
+
+        <div className="panel-expand" id={panelId}>
+          <div className="panel-expand-inner">
+            <div className="panel-content-grid">
+              <div className="panel-text">
+                <p className="panel-tag">{p.tagline}</p>
+
+                <div className="panel-stats">
+                  {p.stats.map((s) => (
+                    <div className="panel-stat" key={s.label}>
+                      <div className="panel-stat-n">
+                        <CountUp
+                          to={s.to}
+                          prefix={s.prefix}
+                          suffix={s.suffix}
+                          decimals={s.decimals}
+                        />
+                      </div>
+                      <div className="panel-stat-l">{s.label}</div>
+                    </div>
+                  ))}
+                </div>
+
+                <ul className="panel-points">
+                  {p.points.map((text, i) => (
+                    <li key={i}>{text}</li>
+                  ))}
+                </ul>
+
+                <div className="panel-tags" aria-label="Technologies">
+                  {p.tags.slice(0, 6).map((t) => (
+                    <span className="panel-tag-item" key={t}>
+                      <i aria-hidden="true" />
+                      {t}
+                    </span>
+                  ))}
+                </div>
+
+                <div className="panel-links">
+                  <a
+                    className="panel-link"
+                    href={p.live}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                  >
+                    <span>{p.liveLabel ?? "Live demo"}</span>
+                    <span aria-hidden="true">→</span>
+                  </a>
+                  {p.repo && (
+                    <a
+                      className="panel-link panel-link--muted"
+                      href={p.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <span>GitHub</span>
+                      <span aria-hidden="true">→</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+
+              <div className="panel-shot">
+                <img
+                  src={p.image}
+                  alt={`${p.name} screenshot`}
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </article>
   );

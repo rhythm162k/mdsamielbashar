@@ -1,14 +1,21 @@
 import "./Button.css";
 
-// Renders a link when you give it an href, otherwise a real <button> (used by the contact form).
-export default function Button({ href, variant = "primary", children, ...rest }) {
-  const className = `btn btn--${variant}`;
+// Renders a link when given an href, otherwise a <button>.
+// Variants: "primary" (electric lime pill), "dark" (high-contrast ink pill), "secondary" (outlined pill), "accent" (lime pill for dark surfaces).
+export default function Button({
+  href,
+  variant = "primary",
+  children,
+  className = "",
+  ...rest
+}) {
+  const cls = `btn btn--${variant} ${className}`.trim();
   return href ? (
-    <a className={className} href={href} {...rest}>
+    <a className={cls} href={href} {...rest}>
       {children}
     </a>
   ) : (
-    <button className={className} {...rest}>
+    <button className={cls} {...rest}>
       {children}
     </button>
   );

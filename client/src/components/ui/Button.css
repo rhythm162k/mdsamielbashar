@@ -1,34 +1,102 @@
 .btn {
-  display: inline-block;
-  transition: transform 0.35s var(--ease), background 0.25s ease;
-  border: 0;
-  border-radius: 980px;
-  background: var(--accent-fill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: 999px;
   padding: 14px 26px;
-  color: var(--on-accent);
-  font-size: 17px;
-  font-weight: 500;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
+  transition:
+    transform 180ms var(--ease-out),
+    background-color 180ms var(--ease-out),
+    border-color 180ms var(--ease-out),
+    color 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
 }
-.btn:active { transform: scale(0.97); }
-.btn[disabled] { opacity: 0.6; cursor: progress; }
+
+.btn:active {
+  transform: scale(0.97);
+  transition-duration: 100ms;
+}
+.btn[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.btn--primary,
+.btn--accent {
+  background: var(--lime);
+  color: var(--navy);
+  box-shadow: var(--shadow-lime);
+}
+
+.btn--dark {
+  background: var(--btn-dark-bg);
+  color: var(--btn-dark-fg);
+}
 
 .btn--secondary {
-  box-shadow: inset 0 0 0 1px var(--accent);
+  border-color: var(--line-strong);
   background: transparent;
-  color: var(--accent);
+  color: var(--text);
 }
 
-/* for the always-dark contact section */
-.btn--accent {
-  background: var(--inv-accent);
-  color: #04121f;
+.btn--on-dark {
+  border-color: rgba(244, 244, 241, 0.35);
+  background: transparent;
+  color: #f4f4f1;
 }
 
-@media (hover: hover) {
-  .btn:hover { transform: scale(1.04); background: var(--accent-fill-hover); }
-  .btn.btn--secondary:hover { box-shadow: none; background: var(--accent-fill); color: var(--on-accent); }
-  .btn.btn--accent:hover { background: #7be3f7; }
-  .btn[disabled]:hover { transform: none; }
+.btn-arrow {
+  display: inline-block;
+  transition: transform 0.3s var(--ease);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover {
+    transform: translateY(-1px);
+  }
+  .btn--primary:hover,
+  .btn--accent:hover {
+    background: var(--lime-hover);
+    box-shadow: 0 2px 4px rgba(6, 36, 63, 0.16), 0 12px 28px -10px rgba(199, 234, 70, 0.36);
+  }
+  .btn--dark:hover {
+    background: var(--btn-dark-hover);
+    color: var(--navy);
+  }
+  :root[data-theme="light"] .btn--dark:hover {
+    color: #f4f4f1;
+  }
+  .btn--secondary:hover {
+    border-color: var(--text);
+    background: var(--text);
+    color: var(--bg);
+  }
+  .btn--on-dark:hover {
+    border-color: var(--lime);
+    background: var(--lime);
+    color: var(--navy);
+  }
+  .btn:hover .btn-arrow {
+    transform: translate(2px, -2px);
+  }
+  .btn[disabled]:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn-arrow {
+    transition: none;
+  }
 }

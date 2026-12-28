@@ -1,12 +1,14 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
-// Fonts are bundled with the site (no Google Fonts request).
-//   JetBrains Mono = big display headings
-//   Inter                     = body text
-//   JetBrains Mono            = small labels and tags
+// Fonts are bundled locally with the site (no external font requests):
+//   Geist Variable  = primary display + UI + body sans
+//   Castoro         = editorial italic serif accent
+//   JetBrains Mono  = index numbers, metadata, and code tags
 
-import "@fontsource-variable/inter/wght.css";
+import "@fontsource-variable/geist/wght.css";
+import "@fontsource/castoro/400.css";
+import "@fontsource/castoro/400-italic.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
 
 import "./styles/tokens.css";
