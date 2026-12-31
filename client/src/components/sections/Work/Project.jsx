@@ -1,4 +1,4 @@
-import { useId } from "react";
+import { useId, useState } from "react";
 import CountUp from "../../ui/CountUp";
 
 export default function Project({
@@ -10,6 +10,8 @@ export default function Project({
   onNext,
 }) {
   const panelId = useId();
+  const extraId = useId();
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const num = String(index + 1).padStart(2, "0");
 
   return (
@@ -75,35 +77,58 @@ export default function Project({
               <div className="panel-text">
                 <p className="panel-tag">{p.tagline}</p>
 
-                <div className="panel-stats">
-                  {p.stats.map((s) => (
-                    <div className="panel-stat" key={s.label}>
-                      <div className="panel-stat-n">
-                        <CountUp
-                          to={s.to}
-                          prefix={s.prefix}
-                          suffix={s.suffix}
-                          decimals={s.decimals}
-                        />
-                      </div>
-                      <div className="panel-stat-l">{s.label}</div>
+                <button
+                  type="button"
+                  className="panel-more-btn"
+                  aria-expanded={detailsOpen}
+                  aria-controls={extraId}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setDetailsOpen((prev) => !prev);
+                  }}
+                >
+                  <span>{detailsOpen ? "See less" : "See more"}</span>
+                  <span className="panel-more-icon" aria-hidden="true">
+                    {detailsOpen ? "−" : "+"}
+                  </span>
+                </button>
+
+                <div
+                  id={extraId}
+                  className={`panel-extra ${detailsOpen ? "is-open" : ""}`}
+                >
+                  <div className="panel-extra-inner">
+                    <div className="panel-stats">
+                      {p.stats.map((s) => (
+                        <div className="panel-stat" key={s.label}>
+                          <div className="panel-stat-n">
+                            <CountUp
+                              to={s.to}
+                              prefix={s.prefix}
+                              suffix={s.suffix}
+                              decimals={s.decimals}
+                            />
+                          </div>
+                          <div className="panel-stat-l">{s.label}</div>
+                        </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
 
-                <ul className="panel-points">
-                  {p.points.map((text, i) => (
-                    <li key={i}>{text}</li>
-                  ))}
-                </ul>
+                    <ul className="panel-points">
+                      {p.points.map((text, i) => (
+                        <li key={i}>{text}</li>
+                      ))}
+                    </ul>
 
-                <div className="panel-tags" aria-label="Technologies">
-                  {p.tags.slice(0, 6).map((t) => (
-                    <span className="panel-tag-item" key={t}>
-                      <i aria-hidden="true" />
-                      {t}
-                    </span>
-                  ))}
+                    <div className="panel-tags" aria-label="Technologies">
+                      {p.tags.slice(0, 6).map((t) => (
+                        <span className="panel-tag-item" key={t}>
+                          <i aria-hidden="true" />
+                          {t}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                 </div>
 
                 <div className="panel-links">
