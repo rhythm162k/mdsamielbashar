@@ -3,9 +3,10 @@ import useScrollFrame from "../../hooks/useScrollFrame";
 import { IMAGES } from "../../data/images";
 import { NAV_LINKS, PROFILE } from "../../data/content";
 import ThemeToggle from "../ui/ThemeToggle";
+import SnowToggle from "../ui/SnowToggle";
 import "./Nav.css";
 
-export default function Nav({ theme, onToggleTheme }) {
+export default function Nav({ theme, onToggleTheme, snow, onToggleSnow }) {
   const [solid, setSolid] = useState(false);
   const [active, setActive] = useState("");
   const [open, setOpen] = useState(false);
@@ -61,6 +62,7 @@ export default function Nav({ theme, onToggleTheme }) {
           </nav>
 
           <div className="nav-actions">
+            <SnowToggle enabled={snow} onToggle={onToggleSnow} />
             <ThemeToggle theme={theme} onToggle={onToggleTheme} />
 
             <button
@@ -106,12 +108,20 @@ export default function Nav({ theme, onToggleTheme }) {
         </nav>
 
         <div className="menu-foot">
-          <ThemeToggle
-            theme={theme}
-            onToggle={onToggleTheme}
-            showLabel
-            className="menu-theme"
-          />
+          <div className="menu-toggles">
+            <ThemeToggle
+              theme={theme}
+              onToggle={onToggleTheme}
+              showLabel
+              className="menu-theme"
+            />
+            <SnowToggle
+              enabled={snow}
+              onToggle={onToggleSnow}
+              showLabel
+              className="menu-theme"
+            />
+          </div>
           <div className="menu-socials">
             <a
               href={PROFILE.github}

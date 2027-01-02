@@ -1,4 +1,5 @@
-.theme-toggle {
+.theme-toggle,
+.snow-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -39,22 +40,35 @@
   white-space: nowrap;
 }
 
-.theme-toggle:active {
+.theme-toggle:active,
+.snow-toggle:active {
   transform: scale(0.95);
   transition-duration: 100ms;
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .theme-toggle:hover {
+  .theme-toggle:hover,
+  .snow-toggle:hover {
     background: var(--lime);
     border-color: var(--lime);
     color: var(--navy);
     box-shadow: var(--shadow-lime);
     transform: translateY(-1px);
   }
-  .theme-toggle:hover .theme-toggle-icon {
+  .theme-toggle:hover .theme-toggle-icon,
+  .snow-toggle:hover .theme-toggle-icon {
     transform: rotate(16deg);
   }
+}
+
+.snow-toggle.is-on {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+:root[data-theme="dark"] .snow-toggle.is-on {
+  border-color: rgba(199, 234, 70, 0.45);
+  background: rgba(199, 234, 70, 0.12);
+  color: var(--lime);
 }
 
 @media (prefers-reduced-motion: reduce) {

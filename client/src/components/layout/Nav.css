@@ -209,7 +209,8 @@
   display: none;
 }
 
-.nav.open .nav-actions .theme-toggle {
+.nav.open .nav-actions .theme-toggle,
+.nav.open .nav-actions .snow-toggle {
   opacity: 0;
   pointer-events: none;
 }
@@ -313,6 +314,12 @@
     gap: 16px;
     z-index: 1;
     padding-top: 28px;
+  }
+
+  .menu-toggles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
   }
 
   .menu-theme {
